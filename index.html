@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>AR.js HIROマーカー クリスマス・ビレッジ</title>
+  <!-- A-Frame & AR.js（マーカーベースAR） -->
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+<body style="margin: 0; overflow: hidden;">
+
+  <a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="antialias: true; alpha: true; logarithmicDepthBuffer: true"
+    arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 3x3;">
+
+    <!-- 10枚の素材を読み込み -->
+    <a-assets>
+      <img id="img-bench" src="bench.png">
+      <img id="img-bench-short" src="bench-short.png">
+      <img id="img-cabin-corner" src="cabin-corner.png">
+      <img id="img-cabin-corner-bottom" src="cabin-corner-bottom.png">
+      <img id="img-cabin-corner-logs" src="cabin-corner-logs.png">
+      <img id="img-cabin-door-rotate" src="cabin-door-rotate.png">
+      <img id="img-cabin-doorway" src="cabin-doorway.png">
+      <img id="img-cabin-doorway-center" src="cabin-doorway-center.png">
+      <img id="img-cabin-doorway-left" src="cabin-doorway-left.png">
+      <img id="img-cabin-doorway-right" src="cabin-doorway-right.png">
+    </a-assets>
+
+    <!-- HIROマーカー基準のコンテンツ -->
+    <a-marker preset="hiro" smooth="true" smoothCount="5" smoothTolerance="0.01" smoothThreshold="2">
+      <a-entity id="ar-village" scale="0.22 0.22 0.22" position="0 0 0">
+
+        <!-- マーカー上の雪ステージ＆光るリング -->
+        <a-circle radius="7.5" rotation="-90 0 0" position="0 0.01 0"
+                  material="color: #e8f4ff; opacity: 0.75; transparent: true; side: double"></a-circle>
+        <a-ring position="0 0.04 0" rotation="-90 0 0" radius-inner="4.8" radius-outer="5.2"
+                material="color: #ffd54f; emissive: #ffb300; emissiveIntensity: 1.4; side: double"
+                animation="property: rotation; to: -90 360 0; loop: true; dur: 14000; easing: linear"></a-ring>
+
+        <!-- 照明 -->
+        <a-light type="ambient" color="#ffffff" intensity="1.1"></a-light>
+        <a-light type="point" color="#ffca28" intensity="2.2" distance="14" position="0 3.5 0"></a-light>
+
+        <!-- 中央：ログハウス（10素材を多層配置） -->
+        <a-entity position="0 0 -1.6">
+          <a-image src="#img-cabin-door-rotate" position="0 1.55 0.2" width="3.1" height="3.1" alpha-test="0.5"></a-image>
+          <a-image src="#img-cabin-doorway-left" position="-1.75 1.55 0.35" width="2.4" height="3.1" alpha-test="0.5"></a-image>
+          <a-image src="#img-cabin-doorway-right" position="1.75 1.55 0.35" width="2.4" height="3.1" alpha-test="0.5"></a-image>
+          <a-image src="#img-cabin-doorway-center" position="0 3.05 0.35" width="2.6" height="1.3" alpha-test="0.5"></a-image>
+
+          <a-image src="#img-cabin-doorway" position="-4.1 1.45 -0.3" rotation="0 18 0" width="2.6" height="2.8" alpha-test="0.5"></a-image>
+          <a-image src="#img-cabin-doorway" position="4.1 1.45 -0.3" rotation="0 -18 0" width="2.6" height="2.8" alpha-test="0.5"></a-image>
+
+          <a-image src="#img-cabin-corner" position="-2.85 1.6 0.45" width="1.2" height="3.2" alpha-test="0.5"></a-image>
+          <a-image src="#img-cabin-corner-logs" position="2.85 1.6 0.45" width="1.2" height="3.2" alpha-test="0.5"></a-image>
+          <a-image src="#img-cabin-corner-bottom" position="-5.4 1.25 -0.7" width="1.2" height="2.5" alpha-test="0.5"></a-image>
+          <a-image src="#img-cabin-corner-bottom" position="5.4 1.25 -0.7" width="1.2" height="2.5" alpha-test="0.5"></a-image>
+
+          <!-- 屋根＆雪 -->
+          <a-cone position="0 4.85 -0.2" radius-bottom="6.3" height="3.2" segments-radial="4" rotation="0 45 0" color="#c62828"></a-cone>
+          <a-cone position="0 5.12 -0.2" radius-bottom="5.6" height="2.8" segments-radial="4" rotation="0 45 0" color="#f5faff"></a-cone>
+        </a-entity>
+
+        <!-- ベンチ群 -->
+        <a-image src="#img-bench" position="-3.2 0.85 1.2" width="2.0" height="1.6" alpha-test="0.5"></a-image>
+        <a-image src="#img-bench" position="3.2 0.85 1.2" width="2.0" height="1.6" alpha-test="0.5"></a-image>
+        <a-image src="#img-bench-short" position="-1.5 0.78 2.6" width="1.4" height="1.5" alpha-test="0.5"></a-image>
+        <a-image src="#img-bench-short" position="1.5 0.78 2.6" width="1.4" height="1.5" alpha-test="0.5"></a-image>
+
+        <!-- 回転する光のリング＆ロゴ -->
+        <a-torus position="0 5.6 -1.0" radius="3.8" radius-tubular="0.07"
+                 material="color: #ffd54f; emissive: #ffab00; emissiveIntensity: 1.5"
+                 animation="property: rotation; to: 0 360 360; loop: true; dur: 14000; easing: linear"></a-torus>
+        <a-text value="MERRY CHRISTMAS!" position="0 7.4 -1.2" align="center" color="#fff59d" scale="2.8 2.8 2.8"></a-text>
+
+        <!-- 動的生成コンテナ -->
+        <a-entity id="ar-trees"></a-entity>
+        <a-entity id="ar-gifts"></a-entity>
+        <a-entity id="ar-snow"></a-entity>
+      </a-entity>
+    </a-marker>
+
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script>
+    const bulbColors = ['#ff1744', '#ffea00', '#00e5ff', '#ff4081', '#76ff03'];
+
+    // 1. クリスマスツリー（左右＋奥）
+    const treesEl = document.getElementById('ar-trees');
+    [
+      { x: -6.2, z: 0.4, s: 1.05 },
+      { x: 6.2, z: 0.4, s: 1.05 },
+      { x: 0, z: -6.8, s: 1.3 }
+    ].forEach((cfg, idx) => {
+      const tree = document.createElement('a-entity');
+      tree.setAttribute('position', `${cfg.x} 0 ${cfg.z}`);
+      tree.setAttribute('scale', `${cfg.s} ${cfg.s} ${cfg.s}`);
+
+      tree.innerHTML = `
+        <a-cylinder position="0 0.5 0" radius="0.26" height="1.0" color="#4e342e"></a-cylinder>
+        <a-cone position="0 1.7 0" radius-bottom="1.6" height="2.0" color="#1b5e20"></a-cone>
+        <a-cone position="0 2.9 0" radius-bottom="1.2" height="1.7" color="#2e7d32"></a-cone>
+        <a-cone position="0 3.9 0" radius-bottom="0.8" height="1.4" color="#388e3c"></a-cone>
+        <a-octahedron position="0 4.9 0" radius="0.32"
+                      material="color: #fff176; emissive: #ffd54f; emissiveIntensity: 1.8"
+                      animation="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear"></a-octahedron>
+      `;
+
+      for (let i = 0; i < 16; i++) {
+        const angle = i * 0.8;
+        const y = 1.1 + i * 0.2;
+        const r = Math.max(0.35, 1.55 - i * 0.075);
+        const col = bulbColors[(i + idx) % bulbColors.length];
+        const bulb = document.createElement('a-sphere');
+        bulb.setAttribute('position', `${Math.cos(angle) * r} ${y} ${Math.sin(angle) * r}`);
+        bulb.setAttribute('radius', '0.12');
+        bulb.setAttribute('material', `color: ${col}; emissive: ${col}; emissiveIntensity: 1.6`);
+        tree.appendChild(bulb);
+      }
+      treesEl.appendChild(tree);
+    });
+
+    // 2. ギフトボックス
+    const giftsEl = document.getElementById('ar-gifts');
+    const giftColors = ['#e53935', '#fdd835', '#00acc1', '#8e24aa', '#43a047'];
+    for (let i = 0; i < 16; i++) {
+      const angle = (i / 16) * Math.PI * 2;
+      const r = 2.4 + (i % 2) * 1.1;
+      const s = 0.45 + (i % 3) * 0.15;
+      const box = document.createElement('a-box');
+      box.setAttribute('position', `${Math.cos(angle) * r} ${s / 2} ${Math.sin(angle) * r}`);
+      box.setAttribute('width', s);
+      box.setAttribute('height', s);
+      box.setAttribute('depth', s);
+      box.setAttribute('color', giftColors[i % giftColors.length]);
+      giftsEl.appendChild(box);
+    }
+
+    // 3. マーカー上の雪（80粒・軽量化）
+    const snowEl = document.getElementById('ar-snow');
+    for (let i = 0; i < 80; i++) {
+      const x = (Math.random() - 0.5) * 13;
+      const z = (Math.random() - 0.5) * 13;
+      const startY = Math.random() * 6 + 3;
+      const dur = Math.random() * 3500 + 3000;
+      const flake = document.createElement('a-sphere');
+      flake.setAttribute('radius', '0.07');
+      flake.setAttribute('color', '#ffffff');
+      flake.setAttribute('position', `${x} ${startY} ${z}`);
+      flake.setAttribute('animation', `property: position; from: ${x} ${startY} ${z}; to: ${x} 0.05 ${z}; loop: true; dur: ${dur}; easing: linear`);
+      snowEl.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
